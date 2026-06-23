@@ -35,7 +35,7 @@ SCdata.sum75.merge.ADHDTD$meanFD <- as.numeric(SCdata.sum75.merge.ADHDTD$meanFD)
 SCdata.sum75.merge.ADHDTD$if_TD <- factor(SCdata.sum75.merge.ADHDTD$if_TD, levels = c("TD", "ADHD"))
 
 if (str_detect(wd, "cuizaixu_lab")){
-  set.seed(925)
+  set.seed(9)
   knots = 3
   int_var <- "if_TD"
   Int.results <- mclapply(1:element_num, function(i){

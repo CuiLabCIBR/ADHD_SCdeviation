@@ -57,10 +57,10 @@ DerivativeTD.avg <- unlist(DerivativeTD.avg)
 DerivativeADHD.avg <- lapply(DerivativeADHD.sum, function(x) mean(x$derivativemean))
 DerivativeADHD.avg <- unlist(DerivativeADHD.avg)
 
-CentileTD.P50.1 <- lapply(mod.TD.sum, function(x) (x$centiles_strat[[1]][3,1]+x$centiles_strat[[2]][3,1])/2)
+CentileTD.P50.1 <- lapply(mod.TD.sum, function(x) (x$centiles_strat[[1]][2,1]+x$centiles_strat[[2]][2,1])/2)
 CentileTD.P50.1 <- unlist(CentileTD.P50.1)
 
-CentileADHD.P50.1 <- lapply(mod.ADHD.sum, function(x) (x$centiles_strat[[1]][3,1]+x$centiles_strat[[2]][3,1])/2)
+CentileADHD.P50.1 <- lapply(mod.ADHD.sum, function(x) (x$centiles_strat[[1]][2,1]+x$centiles_strat[[2]][2,1])/2)
 CentileADHD.P50.1 <- unlist(CentileADHD.P50.1)
 
 Derivative.df <- data.frame(SClabel= paste0("SC.", 1:element_num), 
@@ -110,9 +110,9 @@ for (t in c("SS", "AA", "SA")){
 resultdf$Pvalue.fdr <- p.adjust(resultdf$Pvalue, method = "fdr")
 print(resultdf)
 #   Type     Tvalue df      Pvalue     cohend Pvalue.fdr
-# 1   SS  1.1495548  9 0.279957724  0.3635212 0.38823236
-# 2   AA -2.8597601 65 0.005693769 -0.3520121 0.01708131
-# 3   SA -0.8716647 43 0.388232360 -0.1314084 0.38823236
+# 1   SS  1.6796983  9 0.12731995  0.53116725 0.19097993
+# 2   AA -2.4631099 65 0.01643119 -0.30318787 0.04929357
+# 3   SA  0.2161789 43 0.82987060  0.03259019 0.82987060
 
 stats_df <- Derivative.df.l %>% group_by(Type, group) %>%
   summarise(
@@ -145,6 +145,6 @@ barplot <- ggplot(stats_df, aes(x = Type, y = mean_deviation, fill = group)) +
         plot.title = element_text(size=16, hjust = 0.5),
         legend.text = element_text(size=18.5, color="black"), legend.title = element_text(size=20, color="black"))
 barplot
-ggsave(paste0(FigureFolder, "/Normative_Trajectory/DevSlopes_barplotm.tiff"), barplot, width=17, height =15.7, units = "cm", create.dir = TRUE)
+ggsave(paste0(FigureFolder, "/Normative_Trajectory/DevSlopes_barplotm.tiff"), barplot, width=17, height =15.7, units = "cm")
 
 

@@ -79,7 +79,7 @@ Int.results.df_final <- Int.results.df[seq(from=2, to=2*element_num, by = 2),]
 Int.results.df_final$bootstrap_pvalue.fdr <- p.adjust(Int.results.df_final$bootstrap_pvalue, method = "fdr")
 Int.results.df_final$bootstrap.P.disease.fdr <- p.adjust(Int.results.df_final$bootstrap.P.disease, method = "fdr")
 Int.results.df_final[,3:10] <- lapply(Int.results.df_final[,3:10], as.numeric)
-summary(Int.results.df_final)
+        
 df.tmp <- SCrankcorr(Int.results.df_final, "bootstrap_chisq", 15, T)
 
 # Constrain edges in ROI
@@ -99,7 +99,7 @@ Figint <- plotmatrix(dataname="Int.results.df_final", "bootstrap_chisq",
 print(Figint)
 
 ggsave(paste0(FigureFolder, "/SCstrength_Age/DeviationSex/Matrix", Yeoresolution.delLM,"_AgeBySex_Chisq_ADHD.tiff"),
-       Figint, height=14, width=16, units = "cm", create.dir = TRUE)
+       Figint, height=14, width=16, units = "cm")
 
 lmthr <- max(Int.results.df_final$T.disease) # 3.479215
 PaletteSet <- list(Name="RdBu", drirection=-1, lmmin = -lmthr, lmmax = lmthr, 
@@ -110,7 +110,7 @@ FigT <- plotmatrix(dataname="Int.results.df_final", "T.disease",
 print(FigT)
 
 ggsave(paste0(FigureFolder, "/SCstrength_Age/DeviationSex/Matrix", Yeoresolution.delLM,"_DeviationBySex_T_ADHD.tiff"),
-       FigT, height=14, width=16, units = "cm", create.dir = TRUE)
+       FigT, height=14, width=16, units = "cm")
 
 # Compare deviation between males and females
 Stats.Sex.ROI <- describeBy(SCdata.sum75.merge.ADHD[,ROI.primary$parcel], 
@@ -126,7 +126,7 @@ for (i in 1:nrow(SCdata.ROI)){
   parceltmp <- gsub("SC.","", parceltmp)
   parceltmp <- as.numeric(str_split_i(parceltmp, "_", 1))
   
-  SClabel <- paste0(index2network(parceltmp)[2], "-", index2network(parceltmp)[1])
+  SClabel <- paste0(index2network(parceltmp)[2], "–", index2network(parceltmp)[1])
   SCdata.ROI$edge[i] <- SClabel
   SCdata.ROI$SCrank[i] <- df.tmp$SCrank[parceltmp]
 }
@@ -151,7 +151,7 @@ boxplot <- ggplot(SCdata.ROI, aes(x = edge, y = SCdeviation, fill = SCrank, patt
         legend.text = element_text(size=18, color="black"), legend.title = element_text(size=20, color="black"))
 
 boxplot
-ggsave(paste0(FigureFolder, "/SCstrength_Age/DeviationSex/Deviation_By_Sex.tiff"), boxplot, width=25, height =16, units = "cm", create.dir = TRUE)
+ggsave(paste0(FigureFolder, "/SCstrength_Age/DeviationSex/Deviation_By_Sex.tiff"), boxplot, width=25, height =16, units = "cm")
 
 
 ## T test
@@ -170,8 +170,5 @@ for (R in ROI.primary$parcel){
   Compare.df$Pvalue[n] <- test.res$p.value
 }
 Compare.df$P.fdr <- p.adjust(Compare.df$Pvalue, method = "fdr")
-describe(Compare.df$Cohend)
-# mean=-0.01, sd=0.09
-
 
 

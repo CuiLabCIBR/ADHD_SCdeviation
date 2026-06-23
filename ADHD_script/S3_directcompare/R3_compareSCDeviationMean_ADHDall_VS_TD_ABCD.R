@@ -45,11 +45,11 @@ SCdata.sum75.merge.ADHDTD$if_TD <- factor(SCdata.sum75.merge.ADHDTD$if_TD, level
 ROI <- read.csv(paste0(resultFolder, "/SCDeviationChange_gamresults_ADHD_sig.csv"))
 ROI <- ROI$parcel
 # Separate data into different age stages
-SCdata.child <- SCdata.sum75.merge.ADHDTD %>% filter(age <= 11)
+SCdata.child <- SCdata.sum75.merge.ADHDTD %>% filter(age <= 10)
 #           baselineYear1Arm1
 # TD                 547
 # ADHD               350
-SCdata.adoles <- SCdata.sum75.merge.ADHDTD %>% filter(age > 11)
+SCdata.adoles <- SCdata.sum75.merge.ADHDTD %>% filter(age > 10)
 #        2YearFollowUpYArm1 4YearFollowUpYArm1 baselineYear1Arm1
 # TD                  894                216               431
 # ADHD                401                116               247

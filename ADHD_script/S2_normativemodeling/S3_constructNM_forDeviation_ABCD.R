@@ -29,7 +29,6 @@ FigureFolder <- paste0(homepath, '/Normative_model/Figures_ABCD/Yeo', Yeoresolut
 SCdata <- readRDS(paste0(interfileFolder, '/SCdata_Yeo',Yeoresolution, '_CV75_sumSCinvnode.sum.msmtcsd.merge.rds'))
 SCdata$sex <- as.factor(SCdata$demo_sex_v2)
 
-# data clean
 SCdata <- SCdata %>% mutate(WB_SCmean = rowMeans(dplyr::select(.,starts_with("SC."))))
 
 SCdata.TD <- SCdata %>% filter(if_TD==1)
